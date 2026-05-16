@@ -1,58 +1,139 @@
+# AWS CDK Beginner Notes
 
-# Welcome to your CDK Python project!
+## What is AWS CDK?
 
-This is a blank project for CDK development with Python.
+AWS CDK (Cloud Development Kit) lets you define AWS infrastructure using programming languages like:
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+- Python
+- TypeScript
+- Java
+- C#
+- Go
 
-This project is set up like a standard Python project.  The initialization
-process also creates a virtualenv within this project, stored under the `.venv`
-directory.  To create the virtualenv it assumes that there is a `python3`
-(or `python` for Windows) executable in your path with access to the `venv`
-package. If for any reason the automatic creation of the virtualenv fails,
-you can create the virtualenv manually.
+Instead of writing large CloudFormation YAML files manually.
 
-To manually create a virtualenv on MacOS and Linux:
+CDK internally generates CloudFormation templates and deploys them to AWS.
 
-```
-$ python3 -m venv .venv
-```
+---
 
-After the init process completes and the virtualenv is created, you can use the following
-step to activate your virtualenv.
+## CDK Architecture
 
-```
-$ source .venv/bin/activate
-```
-
-If you are a Windows platform, you would activate the virtualenv like this:
-
-```
-% .venv\Scripts\activate.bat
+```text
+CDK Code
+   ↓
+CloudFormation Template
+   ↓
+AWS Resources
 ```
 
-Once the virtualenv is activated, you can install the required dependencies.
+## Comparison of CloudFormation, CDK and Beanstalk
 
+| Feature              | CloudFormation | CDK                      | Elastic Beanstalk              |
+| -------------------- | -------------- | ------------------------ | ------------------------------ |
+| Level                | Low-level IaC  | Higher-level IaC         | Managed app platform           |
+| Uses code?           | YAML/JSON      | Yes                      | Minimal                        |
+| Controls infra?      | Full           | Full                     | Partial                        |
+| AWS manages servers? | No             | No                       | Yes                            |
+| Good for             | Infra teams    | Developers               | Quick deployments              |
+| Flexibility          | Very high      | Very high                | Medium                         |
+| Learning curve       | High           | Medium                   | Low                            |
+| Generates infra?     | Directly       | Generates CloudFormation | Automatically provisions infra |
+
+## How to use CDK?
+
+Install CDK
+```bash
+sudo npm install -g aws-cdk
 ```
-$ pip install -r requirements.txt
+
+Verify installation:
+```bash
+cdk --version
 ```
 
-At this point you can now synthesize the CloudFormation template for this code.
+Create CDK Project
+```bash
+mkdir my-cdk-app
+cd my-cdk-app
 
+cdk init app --language python
 ```
-$ cdk synth
+
+Activate Virtual Environment
+```bash
+source .venv/bin/activate
 ```
 
-To add additional dependencies, for example other CDK libraries, just add
-them to your `requirements.txt` file and rerun the `python -m pip install -r requirements.txt`
-command.
+Install Python Dependencies
+```bash
+pip install aws-cdk-lib constructs
+```
 
-## Useful commands
+Bootstrap AWS Environment
 
- * `cdk ls`          list all stacks in the app
- * `cdk synth`       emits the synthesized CloudFormation template
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk docs`        open CDK documentation
+ &nbsp;  &nbsp; Creates:\
+    &nbsp;&nbsp; &nbsp;&nbsp; CDKToolkit stack\
+    &nbsp;&nbsp; &nbsp;&nbsp; bootstrap S3 bucket\
+    &nbsp;&nbsp; &nbsp;&nbsp; deployment roles
 
-Enjoy!
+```bash
+cdk bootstrap
+```
+
+Generate CloudFormation
+```bash
+cdk synth
+```
+Converts CDK code into CloudFormation template.
+
+Deploy Stack
+```bash
+cdk deploy
+```
+
+Show Differences Before Deploy
+```bash
+cdk diff
+```
+
+Destroy Resources
+```bash
+cdk destroy
+```
+Deletes the stack and associated resources.
+
+
+## Important Mental Model
+```text
+CDK
+  ↓
+Generates CloudFormation
+  ↓
+CloudFormation Creates AWS Resources
+  ↓
+CloudFormation is still the actual deployment engine underneath CDK.
+```
+
+## Useful AWS Commands
+
+List stacks:
+```bash
+aws cloudformation list-stacks
+```
+
+Describe stacks:
+```bash
+aws cloudformation describe-stacks
+```
+
+Check region:
+```bash
+aws configure get region
+```
+
+## Notes
+Browser AWS Console region does NOT control CDK deployment region.\
+CLI profile region controls deployment target.\
+CDK bootstrap resources are normal and expected.\
+CDK is essentially a developer-friendly layer over CloudFormation.
+
