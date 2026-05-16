@@ -53,8 +53,8 @@ cdk --version
 
 Create CDK Project
 ```bash
-mkdir my-cdk-app
-cd my-cdk-app
+mkdir cdk
+cd cdk
 
 cdk init app --language python
 ```
@@ -75,6 +75,7 @@ Bootstrap AWS Environment
     &nbsp;&nbsp; &nbsp;&nbsp; CDKToolkit stack\
     &nbsp;&nbsp; &nbsp;&nbsp; bootstrap S3 bucket\
     &nbsp;&nbsp; &nbsp;&nbsp; deployment roles
+    &nbsp;&nbsp; &nbsp;&nbsp; AWS Lambda
 
 ```bash
 cdk bootstrap
